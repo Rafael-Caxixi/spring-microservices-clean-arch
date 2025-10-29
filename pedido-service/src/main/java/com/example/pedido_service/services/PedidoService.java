@@ -1,17 +1,12 @@
 package com.example.pedido_service.services;
 
-import com.example.pedido_service.domain.dto.PedidoCriadoEvent;
 import com.example.pedido_service.domain.dto.PedidoRequestDto;
 import com.example.pedido_service.domain.dto.PedidoResponseDto;
 import com.example.pedido_service.domain.entities.PedidoEntity;
-import com.example.pedido_service.domain.enums.StatusPedido;
 import com.example.pedido_service.kafka.PedidoEventPublisher;
 import com.example.pedido_service.repository.PedidoRepository;
-import lombok.RequiredArgsConstructor;
-import org.springframework.data.jpa.repository.JpaRepository;
+import org.example.events.PedidoCriadoEvent;
 import org.springframework.stereotype.Service;
-
-import java.time.LocalDateTime;
 
 @Service
 public class PedidoService {

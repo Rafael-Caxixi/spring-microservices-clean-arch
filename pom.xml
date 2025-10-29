@@ -33,7 +33,7 @@
   </properties>
 
   <modules>
-<!--    <module>meuhospital-contracts</module>-->
+    <module>common-events</module>
     <module>pedido-service</module>
     <module>pagamento-service</module>
     <module>estoque-service</module>

@@ -1,35 +1,45 @@
 server:
-  port: 8081
+  port: 8080
 
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/db_pedido
-    username: postgres
-    password: postgres
+    url: jdbc:postgresql://db-pedido:5432/db_pedido
+    #url: jdbc:postgresql://localhost:5432/db_pedido
+    username: user
+    password: password
     driver-class-name: org.postgresql.Driver
-    hikari:
-      max-lifetime: 1800000
 
   jpa:
     hibernate:
       ddl-auto: update
-    show-sql: false
-    properties:
-      hibernate:
-        ddl-auto: update
-        show-sql: false
-        jdbc:
-          time_zone: UTC
+      dialect: org.hibernate.dialect.PostgreSQLDialect
 
-  kafka:
-    bootstrap-servers: localhost:9092
-    consumer:
-      group-id: pedido-criado-group
-      auto-offset-reset: earliest
-      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
-      properties:
-        spring.json.trusted.packages: "*"
-    producer:
-      key-serializer: org.apache.kafka.common.serialization.StringSerializer
-      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+  jackson:
+    default-property-inclusion: non_null
+
+    kafka:
+      bootstrap-servers: kafka:9092
+      producer:
+        key-serializer: org.apache.kafka.common.serialization.StringSerializer
+        value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+        properties:
+          spring.json.type.mapping: pedidoCriadoEvent:org.example.events.PedidoCriadoEvent
+
+#  kafka:
+#    bootstrap-servers: kafka:9092
+#    consumer:
+#      group-id: pedido-criado-group
+#      auto-offset-reset: earliest
+#      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+#      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+#      properties:
+#        spring.json.trusted.packages: com.example.pedido_service.domain.dto
+#        spring.json.value.default.type: com.example.pedido_service.domain.dto.PedidoCriadoEvent
+#    producer:
+#      client-id: pedido-service-producer
+#      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+#      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+#      properties:
+#        spring.json.type.properties.enabled: false
+#    topic:
+#      pedido-criado: pedido-criado

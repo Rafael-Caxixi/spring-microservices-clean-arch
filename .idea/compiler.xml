@@ -9,6 +9,7 @@
         <module name="estoque-service" />
         <module name="pedido-service" />
         <module name="pagamento-service" />
+        <module name="common-events" />
       </profile>
     </annotationProcessing>
   </component>

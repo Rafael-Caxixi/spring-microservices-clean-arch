@@ -1,7 +1,6 @@
 package com.example.pedido_service.kafka;
 
-import com.example.pedido_service.domain.dto.PedidoCriadoEvent;
-import org.springframework.stereotype.Component;
+import org.example.events.PedidoCriadoEvent;
 
 public interface PedidoEventPublisher {
 
